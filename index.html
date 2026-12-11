@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven's Holiday Giveaway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  HAVEN'S HOLIDAY GIVEAWAY -- SELF-HOSTED, EDITABLE COPY
+  =======================================================
+  This file has no backend. Edit it directly in any text or code editor,
+  save, and re-upload it to wherever you host it (GitHub Pages, Netlify,
+  your own web space, etc). There is no live sync: if more than one person
+  edits a copy, only the one you actually upload is the version people see.
+
+  QUICK EDITS: open the <script> near the bottom of this file. The first
+  block is marked "EDIT ME" and covers:
+    - CURRENT_POINTS   -> how many stretch points have been earned (0-500)
+    - BONUS_UNLOCKED   -> true or false, reveals the Bonus tier
+    - DISCORD_INVITE   -> your server's invite link
+    - HERO_BACKGROUND  -> path to your commissioned background image
+    - MEMBER_COUNT     -> current Discord member count
+
+  PER-GAME EDITS: in the FREE_GAMES / TIERS / BONUS_GAME arrays, each game
+  is one object. For any game, edit:
+    - p      -> price (Steam's regular, non-sale price)
+    - img    -> relative path to a cover image you add yourself, e.g.
+                "images/mordhau.jpg" (put the actual image file in an
+                "images" folder next to this HTML file). Leave it as ""
+                to keep the default colored tile.
+    - tags   -> up to 3 short genre tags, shown as small chips
+-->
+<style>
+  :root{
+    --bg:#140c29; --bg-soft:#1d1440; --panel:#f6ecd8; --panel-edge:#e4d2ab;
+    --ink:#2a2036; --ink-soft:#6b5f82; --ink-faint:#9a8fb3;
+    --gold:#f0b429; --gold-soft:#f8d77a; --line:rgba(246,236,216,0.16);
+    --locked:#453a66; --locked-ink:#8a7fab;
+    --acc-rpg:#9b6bff; --acc-tactic:#f0b429; --acc-crpg:#c9974a;
+    --acc-survival:#28c3b0; --acc-adventure:#ef5a9b; --acc-combat:#e0495c; --acc-bonus:#c084fc;
+    --font-display:'Cinzel', Georgia, serif;
+    --font-body:'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(1px 1px at 80% 8%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1.5px 1.5px at 60% 25%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1.5px 1.5px at 20% 75%, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1px 1px at 70% 85%, rgba(255,255,255,0.25), transparent),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 45%, var(--bg) 100%);
+    background-attachment:fixed; color:var(--panel); font-family:var(--font-body);
+    color-scheme:dark; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold-soft);}
+  h1,h2,h3{font-family:var(--font-display); margin:0;}
+  .tnum{font-variant-numeric:tabular-nums;}
+  button{font:inherit;}
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px 80px;}
+
+  .hero-zone{position:relative; background-size:cover; background-position:center; border-radius:0 0 28px 28px; overflow:hidden;}
+  .hero-zone::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,12,41,0.5) 0%, rgba(20,12,41,0.68) 55%, rgba(20,12,41,0.92) 100%); pointer-events:none;}
+  .hero-zone-inner{position:relative; z-index:1;}
+  .hero{padding:40px 20px 4px; text-align:center;}
+  .hero-eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-soft); font-weight:600; margin-bottom:10px;}
+  .hero h1{font-size:clamp(34px,6.2vw,56px); color:var(--panel); line-height:1.1;}
+  .hero p.sub{color:var(--ink-faint); max-width:860px; margin:14px auto 0; font-size:15.5px; line-height:1.55;}
+
+  .discord-cta{text-align:center; margin:64px 0 0;}
+  .discord-btn{display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#5865F2,#4752C4); color:#fff; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; text-decoration:none; box-shadow:0 6px 18px rgba(88,101,242,0.45);}
+  .discord-btn svg{width:20px; height:20px; fill:#fff;}
+
+  .stat-row{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px auto 0; max-width:620px; padding:0 20px;}
+  .stat-pill{background:rgba(246,236,216,0.1); border:1px solid var(--line); border-radius:999px; padding:9px 16px; font-size:13.5px; color:var(--panel); display:flex; align-items:center; gap:7px;}
+  .stat-pill b{color:var(--gold-soft); font-weight:700;}
+
+  .progress-card{max-width:680px; margin:72px auto 0; background:rgba(20,12,41,0.6); border:1px solid var(--line); border-radius:16px; padding:20px 22px 16px;}
+  .pc-title{font-family:var(--font-display); font-weight:600; font-size:20px; color:var(--gold-soft); text-align:center; margin:8px 0 16px; letter-spacing:0.02em;}
+  .progress-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .progress-top .label{font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint);}
+  .progress-top .value{font-family:var(--font-display); font-size:22px; color:var(--gold-soft);}
+  .bar-track{position:relative; height:16px; border-radius:999px; margin-top:12px; background:rgba(246,236,216,0.08); border:1px solid var(--line); overflow:hidden;}
+  .bar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, #b8860b, var(--gold) 55%, var(--gold-soft)); box-shadow:0 0 14px rgba(240,180,41,0.55);}
+  .bar-ticks{display:flex; justify-content:space-between; margin-top:8px; padding:0 1px;}
+  .bar-ticks span{font-size:10.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums;}
+
+  .legend{max-width:680px; margin:8px auto 0; background:rgba(246,236,216,0.06); border:1px solid var(--line); border-radius:14px; padding:16px 20px;}
+  .legend h3{font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:10px;}
+  .legend ul{list-style:none; margin:0; padding:0; display:grid; gap:7px;}
+  .legend li{font-size:13.5px; color:var(--panel); display:flex; justify-content:space-between; gap:10px;}
+  .legend li span.pts{color:var(--gold-soft); font-weight:700; white-space:nowrap;}
+  .legend .note{margin-top:10px; font-size:12px; color:var(--ink-faint); line-height:1.5;}
+  .hero-zone-pad{height:30px;}
+
+  .rules-card{max-width:680px; margin:0 auto; background:rgba(246,236,216,0.06); border:1px solid var(--line); border-radius:14px; padding:18px 22px 20px;}
+  .rules-card h3{font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:12px;}
+  .rules-card ul{margin:0; padding-left:18px; display:grid; gap:9px;}
+  .rules-card li{font-size:13.5px; color:var(--panel); line-height:1.5;}
+  .rules-card li::marker{color:var(--gold-soft);}
+  .rules-card .fine{margin-top:12px; font-size:11.5px; color:var(--ink-faint); line-height:1.6;}
+
+  .section-label{display:flex; align-items:center; gap:14px; margin:52px 0 20px;}
+  .section-label .line{flex:1; height:1px; background:var(--line);}
+  .section-label h2{font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-soft); white-space:nowrap;}
+
+  .free-banner{background:linear-gradient(135deg, rgba(240,180,41,0.18), rgba(240,180,41,0.04)); border:1px solid rgba(240,180,41,0.35); border-radius:16px; padding:18px;}
+  .free-banner .ft{font-family:var(--font-display); font-size:16px; color:var(--gold-soft); margin-bottom:14px;}
+
+  .badge-row{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:16px;}
+  .badge{position:relative; aspect-ratio:1; border-radius:18px; overflow:hidden; background:var(--panel); border:1px solid var(--panel-edge); box-shadow:0 8px 20px rgba(0,0,0,0.35); display:flex; flex-direction:column;}
+  .badge .art{flex:3; position:relative; display:flex; align-items:center; justify-content:center; background-size:cover; background-position:center; overflow:hidden;}
+  .badge .art .mono{font-family:var(--font-display); font-weight:700; font-size:clamp(26px,5vw,40px); color:rgba(255,255,255,0.92); position:relative; z-index:1;}
+  .badge .art::before{content:""; position:absolute; inset:-20% -20%; background:radial-gradient(circle at 30% 25%, rgba(255,255,255,0.35), transparent 55%);}
+  .badge .art.has-img::before{display:none;}
+  .badge .art.has-img .mono{display:none;}
+  .badge .info{flex:1; padding:10px 12px; display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:0;}
+  .badge .title{font-size:13px; font-weight:700; color:var(--ink); line-height:1.25;}
+  .badge .tags{display:flex; flex-wrap:wrap; gap:4px;}
+  .badge .tag{font-size:9.5px; color:var(--ink-soft); background:rgba(42,32,54,0.08); border-radius:999px; padding:2px 8px; text-transform:uppercase;}
+  .badge .price{font-size:12.5px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; margin-top:2px;}
+  .cat-rpg .art{background:linear-gradient(135deg,var(--acc-rpg),#6a3fd6);}
+  .cat-tactic .art{background:linear-gradient(135deg,var(--acc-tactic),#b9780c);}
+  .cat-crpg .art{background:linear-gradient(135deg,var(--acc-crpg),#8a6730);}
+  .cat-survival .art{background:linear-gradient(135deg,var(--acc-survival),#148a7c);}
+  .cat-adventure .art{background:linear-gradient(135deg,var(--acc-adventure),#b52e70);}
+  .cat-combat .art{background:linear-gradient(135deg,var(--acc-combat),#9c2433);}
+  .cat-bonus .art{background:linear-gradient(135deg,var(--acc-bonus),#7c3aed);}
+  .badge.locked{filter:grayscale(0.85) brightness(0.72);}
+
+  .roadmap{position:relative; margin-top:6px;}
+  .roadmap::before{content:""; position:absolute; left:27px; top:6px; bottom:6px; width:2px; background:repeating-linear-gradient(180deg, var(--gold) 0 10px, transparent 10px 18px); opacity:0.55;}
+  .stop{position:relative; padding-left:70px; margin-bottom:30px;}
+  .stop:last-child{margin-bottom:0;}
+  .medallion{position:absolute; left:0; top:0; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-direction:column; border:2px solid var(--gold); background:radial-gradient(circle at 32% 28%, #ffe9a8, var(--gold) 65%, #b9780c); box-shadow:0 0 0 4px rgba(240,180,41,0.15), 0 4px 10px rgba(0,0,0,0.4); z-index:1;}
+  .medallion .tn{font-family:var(--font-display); font-weight:700; font-size:17px; color:#3a2300; line-height:1;}
+  .medallion .tn.small{font-size:11px;}
+  .medallion .tp{font-size:8.5px; color:#5a3c00; font-weight:700;}
+  .stop.locked .medallion{border-color:var(--locked); background:radial-gradient(circle at 32% 28%, #5c5280, var(--locked) 65%, #352a52); box-shadow:0 0 0 4px rgba(69,58,102,0.25), 0 4px 10px rgba(0,0,0,0.4);}
+  .stop.locked .medallion .tn{color:#e8e2f5;}
+  .stop.locked .medallion .tp{color:#c9bfe0;}
+  .stop.bonus .medallion{border-color:var(--acc-bonus); background:radial-gradient(circle at 32% 28%, #e9d5ff, var(--acc-bonus) 65%, #7c3aed);}
+  .stop.bonus.locked .medallion{border-color:var(--locked); background:radial-gradient(circle at 32% 28%, #5c5280, var(--locked) 65%, #352a52);}
+  .tier-card{background:rgba(246,236,216,0.05); border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px;}
+  .stop.unlocked .tier-card{border-color:rgba(240,180,41,0.4); background:rgba(240,180,41,0.06);}
+  .tier-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+  .tier-head h3{font-size:17px; color:var(--panel);}
+  .tier-head .sub{font-size:12px; color:var(--ink-faint); margin-top:3px;}
+  .tier-tag{font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px; border:1px solid var(--locked); color:var(--locked-ink); white-space:nowrap;}
+  .stop.unlocked .tier-tag{border-color:var(--gold); color:var(--gold-soft); background:rgba(240,180,41,0.1);}
+  .tier-value{font-size:11.5px; color:var(--ink-faint); margin-top:2px;}
+  .bonus-fine{font-size:11.5px; color:var(--ink-faint); margin-top:12px; line-height:1.55; border-top:1px dashed var(--line); padding-top:10px;}
+  .grand-finale{padding-left:70px;}
+  .grand-finale .medallion{width:64px; height:64px; left:-4px;}
+
+  .export-row{text-align:center; margin:40px auto 0;}
+  .btn{font-family:var(--font-body); font-size:12.5px; font-weight:600; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:rgba(246,236,216,0.08); color:var(--panel); padding:9px 16px;}
+  .btn:hover{background:rgba(246,236,216,0.16);}
+
+  footer{text-align:center; margin-top:56px; color:var(--ink-faint); font-size:12.5px; line-height:1.8;}
+  footer b{color:var(--gold-soft);}
+
+  @media (max-width:560px){
+    .wrap{padding:0 14px 70px;}
+    .stop{padding-left:62px;}
+    .roadmap::before{left:23px;}
+    .medallion{width:48px; height:48px;}
+    .medallion .tn{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="hero-zone" id="heroZone">
+    <div class="hero-zone-inner">
+      <div class="hero">
+        <div class="hero-eyebrow">❄ Holiday Server Giveaway</div>
+        <h1>Haven's Holiday Giveaway</h1>
+        <p class="sub">Level up, host games, and bring friends to the table! Every stop on this road unlocks new games for you to win!</p>
+      </div>
+      <div class="discord-cta">
+        <a class="discord-btn" id="discordLink" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.076.076 0 0 0-.04.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.955 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419z"/></svg>
+          Join The Discord!
+        </a>
+      </div>
+      <div class="stat-row">
+        <div class="stat-pill">Members: <b id="memberCount" class="tnum">445</b></div>
+        <div class="stat-pill">Prize Pool: <b id="totalValueStat" class="tnum">$0.00</b></div>
+        <div class="stat-pill">Games: <b class="tnum">32</b></div>
+      </div>
+      <div class="progress-card">
+        <div class="pc-title">Stretch Goal Roadmap</div>
+        <div class="progress-top">
+          <span class="label">Total Progress</span>
+          <span class="value"><span id="pointsLabel" class="tnum">0</span> / 500 pts</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+        <div class="bar-ticks"><span>Start</span><span>T1</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>T8</span><span>T9</span><span>T10</span></div>
+      </div>
+      <div class="legend">
+        <h3>How We Earn Points</h3>
+        <ul>
+          <li>A new member's first character reaches Level 5 <span class="pts">+10 pts</span></li>
+          <li>Every game a GM hosts to completion <span class="pts">+10 pts</span></li>
+          <li>A new member's first character reaches Level 9 <span class="pts">+5 pts</span></li>
+          <li>Share the event or server elsewhere* <span class="pts">+1 Entry</span></li>
+        </ul>
+        <p class="note">*Entries feed the <a href="#draw-rules">prize draw</a>, not the tier bar, full details below.</p>
+      </div>
+      <div class="hero-zone-pad"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section-label"><div class="line"></div><h2>Unlocked From Day One</h2><div class="line"></div></div>
+    <div class="free-banner">
+      <div class="ft">🎁 Free Starter Games, no points required</div>
+      <div class="badge-row" id="freeRow"></div>
+    </div>
+
+    <div class="section-label"><div class="line"></div><h2>The Road Ahead</h2><div class="line"></div></div>
+    <div class="roadmap" id="roadmap"></div>
+
+    <div class="section-label"><div class="line"></div><h2>The Draw, How Winners Are Chosen</h2><div class="line"></div></div>
+    <div class="rules-card" id="draw-rules">
+      <h3>Draw Rules</h3>
+      <ul>
+        <li>This giveaway is a draw. Participating members have a chance at having their name pulled for each unlocked tier.</li>
+        <li>GMs who host a game automatically get their name added to the draw pool.</li>
+        <li>Current members automatically get an entry for participating in a single game.</li>
+        <li>Each user starts with 3 entries and can earn additional entries through the activities above.</li>
+        <li>Draws are held as each tier is unlocked.</li>
+        <li>Names are not removed from the pool after winning a prize, but odds are lowered for previous winners.</li>
+        <li>Rules subject to change.</li>
+      </ul>
+      <p class="fine">+1 Entry for sharing the event and server on other platforms or communities. Proof required, and only with the permission of the other community or platform. Limited to 2 per user.</p>
+    </div>
+
+    <div class="export-row"><button class="btn" id="exportBtn">Export Snapshot (PNG)</button></div>
+
+    <footer>
+      Total giveaway value across all 32 titles: <b id="totalValueFooter" class="tnum">$0.00</b>.<br>
+      This roadmap stays live through <b>January 30, 2027</b>, or until every tier is unlocked, whichever comes first.
+    </footer>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ================= EDIT ME ==================
+  var CURRENT_POINTS  = 0;                              // 0 to 500
+  var BONUS_UNLOCKED  = false;                           // true or false
+  var DISCORD_INVITE  = "https://discord.gg/WNDqnQwpZa"; // your invite link
+  var HERO_BACKGROUND = "images/hero-bg.jpg";            // path to your art, or "" for none
+  var MEMBER_COUNT    = 445;                             // current member count
+  // =============================================
+
+  var FREE_GAMES = [
+    {id:"border-pioneer", n:"Border Pioneer", p:14.99, img:"", cat:"survival", m:"BP", tags:["Simulation","City Builder","Indie"]},
+    {id:"scriptorium", n:"Scriptorium: Master of Manuscripts", p:14.99, img:"", cat:"adventure", m:"SM", tags:["Puzzle","Indie","Singleplayer"]},
+    {id:"balrum", n:"Balrum", p:14.99, img:"", cat:"crpg", m:"BA", tags:["RPG","Crafting","Turn-Based"]}
+  ];
+
+  var TIERS = [
+    {n:1, pts:50, games:[
+      {id:"underrail", n:"UnderRail", p:14.99, img:"", cat:"crpg", m:"UR", tags:["RPG","Isometric","Turn-Based"]},
+      {id:"before-your-eyes", n:"Before Your Eyes Deluxe", p:17.98, img:"", cat:"adventure", m:"BY", tags:["Narrative","Indie","Emotional"]},
+      {id:"citizen-sleeper", n:"Citizen Sleeper", p:19.99, img:"", cat:"rpg", m:"CS", tags:["RPG","Sci-Fi","Narrative"]}
+    ]},
+    {n:2, pts:100, games:[
+      {id:"space-for-unbound", n:"A Space for the Unbound", p:19.99, img:"", cat:"adventure", m:"SU", tags:["Adventure","Narrative","Pixel Graphics"]},
+      {id:"mr-prepper", n:"Mr. Prepper", p:19.99, img:"", cat:"survival", m:"MP", tags:["Survival","Simulation","Base Building"]},
+      {id:"cubic-odyssey", n:"Cubic Odyssey", p:19.99, img:"", cat:"survival", m:"CO", tags:["Sandbox","Exploration","Sci-Fi"]}
+    ]},
+    {n:3, pts:150, games:[
+      {id:"skald", n:"SKALD: Against the Black Priory – Deluxe", p:24.97, img:"", cat:"crpg", m:"SK", tags:["CRPG","Retro","Turn-Based"]},
+      {id:"viewfinder", n:"Viewfinder", p:24.99, img:"", cat:"adventure", m:"VF", tags:["Puzzle","First-Person","Indie"]},
+      {id:"for-the-king-2", n:"For the King II", p:24.99, img:"", cat:"tactic", m:"FK", tags:["Tactical RPG","Roguelite","Co-op"]}
+    ]},
+    {n:4, pts:200, games:[
+      {id:"trailmakers", n:"Trailmakers", p:24.99, img:"", cat:"survival", m:"TM", tags:["Building","Sandbox","Multiplayer"]},
+      {id:"fountain-of-youth", n:"Survival: Fountain of Youth", p:27.99, img:"", cat:"survival", m:"FY", tags:["Survival","Adventure","Crafting"]},
+      {id:"tchia", n:"Tchia", p:29.99, img:"", cat:"adventure", m:"TC", tags:["Adventure","Open World","Exploration"]}
+    ]},
+    {n:5, pts:250, games:[
+      {id:"diplomacy", n:"Diplomacy is Not an Option", p:29.99, img:"", cat:"tactic", m:"DO", tags:["Tower Defense","Strategy","Base Building"]},
+      {id:"lotr-moria", n:"LOTR: Return to Moria", p:29.99, img:"", cat:"survival", m:"RM", tags:["Survival","Crafting","Co-op"]},
+      {id:"subnautica-bz", n:"Subnautica: Below Zero", p:29.99, img:"", cat:"survival", m:"SZ", tags:["Survival","Exploration","Open World"]}
+    ]},
+    {n:6, pts:300, games:[
+      {id:"palworld", n:"Palworld", p:29.99, img:"", cat:"survival", m:"PW", tags:["Survival","Multiplayer","Creature Collector"]},
+      {id:"gamedec", n:"Gamedec – Definitive Edition", p:29.99, img:"", cat:"rpg", m:"GD", tags:["RPG","Cyberpunk","Detective"]},
+      {id:"black-geyser", n:"Black Geyser: Couriers of Darkness", p:29.99, img:"", cat:"crpg", m:"BG", tags:["CRPG","Fantasy","Party-Based"]}
+    ]},
+    {n:7, pts:350, games:[
+      {id:"greedfall", n:"Greedfall", p:34.99, img:"", cat:"rpg", m:"GF", tags:["Action RPG","Fantasy","Exploration"]},
+      {id:"v-rising", n:"V Rising", p:34.99, img:"", cat:"survival", m:"VR", tags:["Survival","Vampire","Open World"]},
+      {id:"torment", n:"Torment: Tides of Numenera", p:34.99, img:"", cat:"rpg", m:"TN", tags:["RPG","Narrative","Isometric"]}
+    ]},
+    {n:8, pts:400, games:[
+      {id:"scorn", n:"Scorn", p:39.99, img:"", cat:"adventure", m:"SC", tags:["Horror","Atmospheric","Puzzle"]},
+      {id:"disco-elysium", n:"Disco Elysium", p:39.99, img:"", cat:"rpg", m:"DE", tags:["RPG","Narrative","Detective"]},
+      {id:"king-arthur", n:"King Arthur: Knight's Tale", p:44.99, img:"", cat:"tactic", m:"KA", tags:["Tactical RPG","Dark Fantasy","Turn-Based"]}
+    ]},
+    {n:9, pts:450, games:[
+      {id:"disco-elysium-fc", n:"Disco Elysium – The Final Cut", p:47.99, img:"", cat:"rpg", m:"DF", tags:["RPG","Narrative","Detective"]},
+      {id:"pathfinder-wotr", n:"Pathfinder: Wrath of the Righteous – GOTY", p:49.99, img:"", cat:"tactic", m:"PF", tags:["CRPG","Fantasy","Turn-Based"]},
+      {id:"rogue-trader", n:"Warhammer 40,000: Rogue Trader", p:49.99, img:"", cat:"tactic", m:"RT", tags:["CRPG","Sci-Fi","Turn-Based"]}
+    ]},
+    {n:10, pts:500, games:[
+      {id:"mordhau", n:"Mordhau Complete Bundle", p:91.90, img:"", cat:"combat", m:"MO", tags:["Multiplayer","Melee Combat","Medieval"]},
+      {id:"humankind", n:"Humankind Definitive Edition", p:109.93, img:"", cat:"tactic", m:"HU", tags:["4X","Strategy","Historical"]}
+    ], finale:true}
+  ];
+
+  var BONUS_GAME = {id:"surprise-bonus", n:"Select Game of Choice", p:null, img:"", cat:"bonus", m:"?", tags:["Community Pick","Surprise"]};
+
+  var MAX_POINTS = 500;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  function money(v){ return (v == null) ? "Varies" : "$" + v.toFixed(2); }
+
+  function badgeHTML(g, locked){
+    var artStyle = g.img ? ' style="background-image:url(\'' + esc(g.img) + '\')"' : "";
+    var artClass = g.img ? " has-img" : "";
+    var tagsHTML = g.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+    var priceHTML = (g.p == null) ? 'Price varies' : money(g.p);
+    return (
+      '<div class="badge cat-' + esc(g.cat) + (locked ? ' locked' : '') + '">' +
+        '<div class="art' + artClass + '"' + artStyle + '><span class="mono">' + esc(g.m) + '</span></div>' +
+        '<div class="info"><div class="title">' + esc(g.n) + '</div><div class="tags">' + tagsHTML + '</div><div class="price">' + priceHTML + '</div></div>' +
+      '</div>'
+    );
+  }
+
+  function tierValue(tier){ var sum = 0; for (var i=0;i<tier.games.length;i++) sum += tier.games[i].p; return sum; }
+  function totalValue(){
+    var sum = 0;
+    FREE_GAMES.forEach(function(g){ sum += g.p; });
+    TIERS.forEach(function(t){ t.games.forEach(function(g){ sum += g.p; }); });
+    return sum;
+  }
+
+  function renderRoadmap(points){
+    var root = document.getElementById("roadmap");
+    var html = "";
+    for (var i=0;i<TIERS.length;i++){
+      var t = TIERS[i];
+      var unlocked = points >= t.pts;
+      var cls = "stop " + (unlocked ? "unlocked" : "locked") + (t.finale ? " grand-finale" : "");
+      html += '<div class="' + cls + '">';
+      html += '<div class="medallion"><span class="tn">' + t.n + '</span><span class="tp">' + t.pts + ' pts</span></div>';
+      html += '<div class="tier-card">';
+      html += '<div class="tier-head"><div><h3>' + (t.finale ? "Grand Finale, " : "Tier " + t.n + ", ") + (unlocked ? "Unlocked" : "Locked") + '</h3>';
+      html += '<div class="sub">Reach ' + t.pts + ' points to unlock' + (t.finale ? " the two flagship prizes" : "") + '</div>';
+      html += '<div class="tier-value">Tier value: ' + money(tierValue(t)) + '</div></div>';
+      html += '<div class="tier-tag">' + (unlocked ? "✓ Unlocked" : "🔒 " + t.pts + " pts") + '</div></div>';
+      html += '<div class="badge-row">' + t.games.map(function(g){ return badgeHTML(g, !unlocked); }).join("") + '</div>';
+      html += '</div></div>';
+    }
+    html += '<div class="stop bonus ' + (BONUS_UNLOCKED ? "unlocked" : "locked") + '">';
+    html += '<div class="medallion"><span class="tn small">Bonus</span><span class="tp">???</span></div>';
+    html += '<div class="tier-card">';
+    html += '<div class="tier-head"><div><h3>Surprise Bonus Game, ' + (BONUS_UNLOCKED ? "Unlocked" : "Locked") + '</h3>';
+    html += '<div class="sub">Threshold to be announced</div></div>';
+    html += '<div class="tier-tag">' + (BONUS_UNLOCKED ? "✓ Unlocked" : "🔒 ???") + '</div></div>';
+    html += '<div class="badge-row">' + badgeHTML(BONUS_GAME, !BONUS_UNLOCKED) + '</div>';
+    html += '<p class="bonus-fine">Subject to availability and a set price range. The exact pick will be announced closer to the time, and the point goal shown above will be updated as the giveaway progresses.</p>';
+    html += '</div></div>';
+    root.innerHTML = html;
+  }
+
+  function render(){
+    var points = Math.max(0, Math.min(MAX_POINTS, CURRENT_POINTS));
+    document.getElementById("pointsLabel").textContent = points;
+    document.getElementById("barFill").style.width = (points / MAX_POINTS * 100) + "%";
+    document.getElementById("memberCount").textContent = MEMBER_COUNT;
+    document.getElementById("discordLink").href = DISCORD_INVITE;
+    if (HERO_BACKGROUND) document.getElementById("heroZone").style.backgroundImage = "url('" + HERO_BACKGROUND + "')";
+    var tv = money(totalValue());
+    document.getElementById("totalValueStat").textContent = tv;
+    document.getElementById("totalValueFooter").textContent = tv;
+    document.getElementById("freeRow").innerHTML = FREE_GAMES.map(function(g){ return badgeHTML(g, false); }).join("");
+    renderRoadmap(points);
+  }
+  render();
+
+  // Export snapshot -- works as a normal download on a real host.
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var btn = this;
+    var original = btn.textContent;
+    btn.textContent = "Rendering…";
+    html2canvas(document.querySelector(".poster"), {backgroundColor:"#140c29", scale:2, useCORS:true}).then(function(canvas){
+      canvas.toBlob(function(blob){
+        if (!blob){ btn.textContent = original; return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "haven-giveaway-roadmap.png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        btn.textContent = "Saved!";
+        setTimeout(function(){ btn.textContent = original; }, 2000);
+      }, "image/png");
+    }).catch(function(){
+      btn.textContent = "Export failed"; setTimeout(function(){ btn.textContent = original; }, 2000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
