@@ -267,60 +267,60 @@
   // =============================================
 
   var FREE_GAMES = [
-    {id:"border-pioneer", n:"Border Pioneer", p:14.99, img:"", cat:"survival", m:"BP", tags:["Simulation","City Builder","Indie"]},
-    {id:"scriptorium", n:"Scriptorium: Master of Manuscripts", p:14.99, img:"", cat:"adventure", m:"SM", tags:["Puzzle","Indie","Singleplayer"]},
-    {id:"balrum", n:"Balrum", p:14.99, img:"", cat:"crpg", m:"BA", tags:["RPG","Crafting","Turn-Based"]}
+    {id:"border-pioneer", n:"Border Pioneer", p:14.99, img:"borderPioneer.jpg", cat:"survival", m:"BP", tags:["Simulation","City Builder","Indie"]},
+    {id:"scriptorium", n:"Scriptorium: Master of Manuscripts", p:14.99, img:"scriptorium.jpg", cat:"adventure", m:"SM", tags:["Puzzle","Indie","Singleplayer"]},
+    {id:"balrum", n:"Balrum", p:14.99, img:"balrum.jpg", cat:"crpg", m:"BA", tags:["RPG","Crafting","Turn-Based"]}
   ];
 
   var TIERS = [
     {n:1, pts:50, games:[
-      {id:"underrail", n:"UnderRail", p:14.99, img:"", cat:"crpg", m:"UR", tags:["RPG","Isometric","Turn-Based"]},
-      {id:"before-your-eyes", n:"Before Your Eyes Deluxe", p:17.98, img:"", cat:"adventure", m:"BY", tags:["Narrative","Indie","Emotional"]},
-      {id:"citizen-sleeper", n:"Citizen Sleeper", p:19.99, img:"", cat:"rpg", m:"CS", tags:["RPG","Sci-Fi","Narrative"]}
+      {id:"underrail", n:"UnderRail", p:14.99, img:"underrail.jpg", cat:"crpg", m:"UR", tags:["RPG","Isometric","Turn-Based"]},
+      {id:"before-your-eyes", n:"Before Your Eyes Deluxe", p:17.98, img:"bye.jpg", cat:"adventure", m:"BY", tags:["Narrative","Indie","Emotional"]},
+      {id:"citizen-sleeper", n:"Citizen Sleeper", p:19.99, img:"csleeper.jpg", cat:"rpg", m:"CS", tags:["RPG","Sci-Fi","Narrative"]}
     ]},
     {n:2, pts:100, games:[
-      {id:"space-for-unbound", n:"A Space for the Unbound", p:19.99, img:"", cat:"adventure", m:"SU", tags:["Adventure","Narrative","Pixel Graphics"]},
-      {id:"mr-prepper", n:"Mr. Prepper", p:19.99, img:"", cat:"survival", m:"MP", tags:["Survival","Simulation","Base Building"]},
-      {id:"cubic-odyssey", n:"Cubic Odyssey", p:19.99, img:"", cat:"survival", m:"CO", tags:["Sandbox","Exploration","Sci-Fi"]}
+      {id:"space-for-unbound", n:"A Space for the Unbound", p:19.99, img:"unbound.jpg", cat:"adventure", m:"SU", tags:["Adventure","Narrative","Pixel Graphics"]},
+      {id:"mr-prepper", n:"Mr. Prepper", p:19.99, img:"prepper.jpg", cat:"survival", m:"MP", tags:["Survival","Simulation","Base Building"]},
+      {id:"cubic-odyssey", n:"Cubic Odyssey", p:19.99, img:"cubic.jpg", cat:"survival", m:"CO", tags:["Sandbox","Exploration","Sci-Fi"]}
     ]},
     {n:3, pts:150, games:[
-      {id:"skald", n:"SKALD: Against the Black Priory – Deluxe", p:24.97, img:"", cat:"crpg", m:"SK", tags:["CRPG","Retro","Turn-Based"]},
-      {id:"viewfinder", n:"Viewfinder", p:24.99, img:"", cat:"adventure", m:"VF", tags:["Puzzle","First-Person","Indie"]},
-      {id:"for-the-king-2", n:"For the King II", p:24.99, img:"", cat:"tactic", m:"FK", tags:["Tactical RPG","Roguelite","Co-op"]}
+      {id:"skald", n:"SKALD: Against the Black Priory – Deluxe", p:24.97, img:"skalid.jpg", cat:"crpg", m:"SK", tags:["CRPG","Retro","Turn-Based"]},
+      {id:"viewfinder", n:"Viewfinder", p:24.99, img:"viewfinder.jpg", cat:"adventure", m:"VF", tags:["Puzzle","First-Person","Indie"]},
+      {id:"for-the-king-2", n:"For the King II", p:24.99, img:"fk2.jpg", cat:"tactic", m:"FK", tags:["Tactical RPG","Roguelite","Co-op"]}
     ]},
     {n:4, pts:200, games:[
-      {id:"trailmakers", n:"Trailmakers", p:24.99, img:"", cat:"survival", m:"TM", tags:["Building","Sandbox","Multiplayer"]},
-      {id:"fountain-of-youth", n:"Survival: Fountain of Youth", p:27.99, img:"", cat:"survival", m:"FY", tags:["Survival","Adventure","Crafting"]},
-      {id:"tchia", n:"Tchia", p:29.99, img:"", cat:"adventure", m:"TC", tags:["Adventure","Open World","Exploration"]}
+      {id:"trailmakers", n:"Trailmakers", p:24.99, img:"Trailmakers.jpg", cat:"survival", m:"TM", tags:["Building","Sandbox","Multiplayer"]},
+      {id:"fountain-of-youth", n:"Survival: Fountain of Youth", p:27.99, img:"fountainOfYouth.jpg", cat:"survival", m:"FY", tags:["Survival","Adventure","Crafting"]},
+      {id:"tchia", n:"Tchia", p:29.99, img:"Tchia.jpg", cat:"adventure", m:"TC", tags:["Adventure","Open World","Exploration"]}
     ]},
     {n:5, pts:250, games:[
-      {id:"diplomacy", n:"Diplomacy is Not an Option", p:29.99, img:"", cat:"tactic", m:"DO", tags:["Tower Defense","Strategy","Base Building"]},
-      {id:"lotr-moria", n:"LOTR: Return to Moria", p:29.99, img:"", cat:"survival", m:"RM", tags:["Survival","Crafting","Co-op"]},
-      {id:"subnautica-bz", n:"Subnautica: Below Zero", p:29.99, img:"", cat:"survival", m:"SZ", tags:["Survival","Exploration","Open World"]}
+      {id:"diplomacy", n:"Diplomacy is Not an Option", p:29.99, img:"diplomacy.jpg", cat:"tactic", m:"DO", tags:["Tower Defense","Strategy","Base Building"]},
+      {id:"lotr-moria", n:"LOTR: Return to Moria", p:29.99, img:"moria.jpg", cat:"survival", m:"RM", tags:["Survival","Crafting","Co-op"]},
+      {id:"subnautica-bz", n:"Subnautica: Below Zero", p:29.99, img:"belowZero.jpg", cat:"survival", m:"SZ", tags:["Survival","Exploration","Open World"]}
     ]},
     {n:6, pts:300, games:[
-      {id:"palworld", n:"Palworld", p:29.99, img:"", cat:"survival", m:"PW", tags:["Survival","Multiplayer","Creature Collector"]},
-      {id:"gamedec", n:"Gamedec – Definitive Edition", p:29.99, img:"", cat:"rpg", m:"GD", tags:["RPG","Cyberpunk","Detective"]},
-      {id:"black-geyser", n:"Black Geyser: Couriers of Darkness", p:29.99, img:"", cat:"crpg", m:"BG", tags:["CRPG","Fantasy","Party-Based"]}
+      {id:"palworld", n:"Palworld", p:29.99, img:"palworld.jpg", cat:"survival", m:"PW", tags:["Survival","Multiplayer","Creature Collector"]},
+      {id:"gamedec", n:"Gamedec – Definitive Edition", p:29.99, img:"gamedec.jpg", cat:"rpg", m:"GD", tags:["RPG","Cyberpunk","Detective"]},
+      {id:"black-geyser", n:"Black Geyser: Couriers of Darkness", p:29.99, img:"black gyser.jpg", cat:"crpg", m:"BG", tags:["CRPG","Fantasy","Party-Based"]}
     ]},
     {n:7, pts:350, games:[
-      {id:"greedfall", n:"Greedfall", p:34.99, img:"", cat:"rpg", m:"GF", tags:["Action RPG","Fantasy","Exploration"]},
-      {id:"v-rising", n:"V Rising", p:34.99, img:"", cat:"survival", m:"VR", tags:["Survival","Vampire","Open World"]},
-      {id:"torment", n:"Torment: Tides of Numenera", p:34.99, img:"", cat:"rpg", m:"TN", tags:["RPG","Narrative","Isometric"]}
+      {id:"greedfall", n:"Greedfall", p:34.99, img:"Greedfall.jpg", cat:"rpg", m:"GF", tags:["Action RPG","Fantasy","Exploration"]},
+      {id:"v-rising", n:"V Rising", p:34.99, img:"V Rising.jpg", cat:"survival", m:"VR", tags:["Survival","Vampire","Open World"]},
+      {id:"torment", n:"Torment: Tides of Numenera", p:34.99, img:"torment.jpg", cat:"rpg", m:"TN", tags:["RPG","Narrative","Isometric"]}
     ]},
     {n:8, pts:400, games:[
-      {id:"scorn", n:"Scorn", p:39.99, img:"", cat:"adventure", m:"SC", tags:["Horror","Atmospheric","Puzzle"]},
-      {id:"disco-elysium", n:"Disco Elysium", p:39.99, img:"", cat:"rpg", m:"DE", tags:["RPG","Narrative","Detective"]},
-      {id:"king-arthur", n:"King Arthur: Knight's Tale", p:44.99, img:"", cat:"tactic", m:"KA", tags:["Tactical RPG","Dark Fantasy","Turn-Based"]}
+      {id:"scorn", n:"Scorn", p:39.99, img:"Scorn.jpg", cat:"adventure", m:"SC", tags:["Horror","Atmospheric","Puzzle"]},
+      {id:"disco-elysium", n:"Disco Elysium", p:39.99, img:"Disco Elysium.jpg", cat:"rpg", m:"DE", tags:["RPG","Narrative","Detective"]},
+      {id:"king-arthur", n:"King Arthur: Knight's Tale", p:44.99, img:"KingArthur.jpg", cat:"tactic", m:"KA", tags:["Tactical RPG","Dark Fantasy","Turn-Based"]}
     ]},
     {n:9, pts:450, games:[
-      {id:"disco-elysium-fc", n:"Disco Elysium – The Final Cut", p:47.99, img:"", cat:"rpg", m:"DF", tags:["RPG","Narrative","Detective"]},
-      {id:"pathfinder-wotr", n:"Pathfinder: Wrath of the Righteous – GOTY", p:49.99, img:"", cat:"tactic", m:"PF", tags:["CRPG","Fantasy","Turn-Based"]},
-      {id:"rogue-trader", n:"Warhammer 40,000: Rogue Trader", p:49.99, img:"", cat:"tactic", m:"RT", tags:["CRPG","Sci-Fi","Turn-Based"]}
+      {id:"disco-elysium-fc", n:"Disco Elysium – The Final Cut", p:47.99, img:"Disco Elysium.jpg", cat:"rpg", m:"DF", tags:["RPG","Narrative","Detective"]},
+      {id:"pathfinder-wotr", n:"Pathfinder: Wrath of the Righteous – GOTY", p:49.99, img:"PFWOTR.jpg", cat:"tactic", m:"PF", tags:["CRPG","Fantasy","Turn-Based"]},
+      {id:"rogue-trader", n:"Warhammer 40,000: Rogue Trader", p:64.99, img:"RT.jpg", cat:"tactic", m:"RT", tags:["CRPG","Sci-Fi","Turn-Based"]}
     ]},
     {n:10, pts:500, games:[
-      {id:"mordhau", n:"Mordhau Complete Bundle", p:91.90, img:"", cat:"combat", m:"MO", tags:["Multiplayer","Melee Combat","Medieval"]},
-      {id:"humankind", n:"Humankind Definitive Edition", p:109.93, img:"", cat:"tactic", m:"HU", tags:["4X","Strategy","Historical"]}
+      {id:"mordhau", n:"Mordhau Complete Bundle", p:119.50, img:"mordhau.jpg", cat:"combat", m:"MO", tags:["Multiplayer","Melee Combat","Medieval"]},
+      {id:"humankind", n:"Humankind Definitive Edition", p:109.93, img:"Humankind.jpg", cat:"tactic", m:"HU", tags:["4X","Strategy","Historical"]}
     ], finale:true}
   ];
 
